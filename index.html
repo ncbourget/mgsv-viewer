@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MGSV Model Library</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index--Ko_fChY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Doqhp3Yb.css">
+  </head>
+  <body>
+    <main>
+      <section class="stage" aria-label="Model">
+        <div id="view">
+          <p id="status" role="status">Loading...</p>
+          <div id="folder" hidden>
+            <h1>MGSV model viewer</h1>
+            <p>Pick the library folder on your computer. The models are read straight from it and nothing gets uploaded.</p>
+            <button class="primary">Choose folder</button>
+            <input type="file" webkitdirectory hidden />
+            <p role="alert"></p>
+          </div>
+          <button id="saves" aria-expanded="false">Saved</button>
+        </div>
+        <div class="split" data-split="view" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Bottom menu" title="Drag to resize, click the tab to close or open"></div>
+        <div class="player" hidden><select id="pose" aria-label="Pose"></select><button id="rig" aria-pressed="false">Turn on rig</button></div>
+        <div id="rigbar" role="group" aria-label="Rig" hidden>
+          <div class="line">
+            <select id="bone" aria-label="Bone or item"></select>
+            <div class="seg" role="group" aria-label="Handles">
+              <button data-rig="move">Move</button><button data-rig="rotate">Rotate</button
+              ><button data-rig="scale">Scale</button>
+            </div>
+            <select id="axes" aria-label="Handle directions">
+              <option value="world">Global</option>
+              <option value="local">Local</option></select
+            ><label title="Dragging a hand or foot bends the whole arm or leg"
+              ><input type="checkbox" id="ik" checked /> IK</label
+            >
+          </div>
+          <div class="line">
+            <button data-menu="select" aria-expanded="false">Select</button
+            ><button data-menu="transform" aria-expanded="false">Transform</button
+            ><button data-menu="pose" aria-expanded="false">Pose</button
+            ><button data-menu="view" aria-expanded="false">View</button><button id="undo" title="Ctrl/Cmd+Z">Undo</button
+            ><button id="redo" title="Ctrl/Cmd+Shift+Z">Redo</button>
+          </div>
+          <div class="line">
+            <button data-reset="p" title="Alt+G">Reset location</button
+            ><button data-reset="q" title="Alt+R">Reset rotation</button><button data-reset="s" title="Alt+S">Reset scale</button
+            ><button data-reset="">Reset all</button>
+          </div>
+          <div class="line">
+            <label title="Bones turn instead of sliding off the bone they hang on"
+              ><input type="checkbox" id="joined" /> Keep bones connected</label
+            ><label title="Move the body or hips and the feet stay where they are, so the knees bend"
+              ><input type="checkbox" id="feet" /> Feet stay in place</label
+            ><label title="For two-handed items, with the left hand empty"
+              ><input type="checkbox" id="grip" /> Keep left hand on weapon</label
+            >
+          </div>
+          <p id="rigsay" role="status"></p>
+          <p>The rig is for still poses. Exports and pictures use the pose you see.</p>
+        </div>
+        <div class="looks" id="looks" role="group" aria-label="Look"></div>
+        <ul id="equipped" aria-label="Loaded models"></ul>
+        <div class="actions">
+          <button id="clear">Clear</button><button id="frame">Center</button><button id="settings" aria-expanded="false">View</button
+          ><button id="export" class="primary" aria-expanded="false">Export</button>
+        </div>
+        <div class="split" data-split="side" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Side menu" title="Drag to resize, click the tab to close or open"></div>
+      </section>
+      <section class="browse" aria-label="Models">
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search models" aria-label="Search models" autocomplete="off" />
+          <select id="kind" aria-label="Type"></select>
+        </div>
+        <div class="tabrow"><div id="tabs" class="seg" role="group" aria-label="Category"></div></div>
+        <div class="body mode">
+          <div class="seg" id="mode" role="group" aria-label="What a click does">
+            <button data-mode="view">View one</button><button data-mode="build">Build</button>
+          </div>
+          <span id="hint"></span>
+        </div>
+        <div id="scroll" tabindex="-1"><div id="grid"></div><p id="empty" hidden></p></div>
+        <p class="credit" id="count"></p>
+      </section>
+    </main>
+    <div id="shade" hidden></div>
+    <div id="lasso" hidden></div>
+    <div id="places" role="group" hidden></div>
+    <div id="toast" role="alert" hidden></div>
+  </body>
+</html>
